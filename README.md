@@ -29,18 +29,18 @@ The plugin must load at startup, before any file opens, so it can wrap
   "jackielii/lsp-toggle.nvim",
   lazy = false,
   dependencies = { "folke/snacks.nvim" },
+  keys = {
+    { "<leader>ul", function() require("lsp-toggle").pick() end, desc = "Toggle language servers" },
+  },
   opts = {
     always_on = { "copilot" },
   },
 }
 ```
 
-Map the picker. In LazyVim, `<leader>ul` is the line-number toggle and is
-set on `VeryLazy`, so map it in `lua/config/keymaps.lua` to override it:
-
-```lua
-vim.keymap.set("n", "<leader>ul", function() require("lsp-toggle").pick() end, { desc = "Toggle language servers" })
-```
+In LazyVim, `<leader>ul` is normally the line-number toggle. A key in the
+plugin spec's `keys` takes priority, because LazyVim skips its own default
+for any key a spec already defines.
 
 ## Options
 
